@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' version '8.5.2' }
+android {
+  namespace 'vn.viettv'
+  compileSdk 34
+  defaultConfig { applicationId 'vn.viettv'; minSdk 21; targetSdk 34; versionCode 1; versionName '1.0' }
+}
+// copies src/main/bg_images into the app's assets
+tasks.register('copyBg', Copy) { from 'src/main/bg_images'; into 'src/main/assets/bg_images' }
+preBuild.dependsOn 'copyBg'
